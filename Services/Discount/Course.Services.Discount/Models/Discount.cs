@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace Course.Services.Discount.Models
 {
@@ -10,5 +10,7 @@ namespace Course.Services.Discount.Models
         public int Rate { get; set; }
         public string Code { get; set; }
         public DateTime CreatedTime { get; set; }
+        public bool IsUsed { get; set; }
+        public DateTime? UsedAt { get; set; }
     }
 }

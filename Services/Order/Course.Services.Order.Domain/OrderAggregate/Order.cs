@@ -1,4 +1,4 @@
-﻿using Course.Services.Order.Domain.Core;
+using Course.Services.Order.Domain.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,8 +26,11 @@ namespace Course.Services.Order.Domain.OrderAggregate
             Address = address;
         }
 
-        public void AddOrderItem(string productId,string productName,decimal price,string pictureUrl)
+        public void AddOrderItem(string productId, string productName, decimal price, string pictureUrl, int? discountRate = null)
         {
+            if (discountRate.HasValue)
+                price = price * (100 - discountRate.Value) / 100;
+
             var existProduct = _orderItems.Any(x=>x.ProductId==productId);
 
             if (!existProduct)

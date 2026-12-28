@@ -1,7 +1,10 @@
-﻿create table Discount(
+create table Discount(
 Id serial primary key,
 UserId varchar(200) unique not null,
 Rate smallint not null,
 Code varchar(50) not null,
 CreatedTime timestamp not null default CURRENT_TIMESTAMP
 )
+
+alter table Discount add column IsUsed boolean not null default false;
+alter table Discount add column UsedAt timestamp null;
