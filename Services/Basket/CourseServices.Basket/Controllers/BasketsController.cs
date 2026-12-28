@@ -1,4 +1,4 @@
-﻿using Course.Shared.ControllerBases;
+using Course.Shared.ControllerBases;
 using Course.Shared.Services;
 using CourseServices.Basket.Dtos;
 using CourseServices.Basket.Services;
@@ -31,6 +31,13 @@ namespace CourseServices.Basket.Controllers
         {
             basketDto.UserId = _sharedIdentityService.GetUserId;
             var response = await _basketService.SaveOrUpdate(basketDto);
+            return CreateActionResultInstance(response);
+        }
+
+        [HttpPost("discount/{code}/{rate}")]
+        public async Task<IActionResult> ApplyDiscount(string code, int rate)
+        {
+            var response = await _basketService.ApplyDiscount(_sharedIdentityService.GetUserId, code, rate);
             return CreateActionResultInstance(response);
         }
 

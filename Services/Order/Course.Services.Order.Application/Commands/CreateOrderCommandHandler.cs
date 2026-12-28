@@ -1,4 +1,4 @@
-﻿using Course.Services.Order.Application.Dtos;
+using Course.Services.Order.Application.Dtos;
 using Course.Services.Order.Domain.OrderAggregate;
 using Course.Services.Order.Infrastructure;
 using Course.Shared.Dtos;
@@ -25,7 +25,7 @@ namespace Course.Services.Order.Application.Commands
 
             request.OrderItems.ForEach(x =>
             {
-                newOrder.AddOrderItem(x.ProductId,x.ProductName,x.Price,x.PictureUrl);
+                newOrder.AddOrderItem(x.ProductId, x.ProductName, x.Price, x.PictureUrl, request.DiscountRate);
             });
 
             await _context.Orders.AddAsync(newOrder);

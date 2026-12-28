@@ -1,4 +1,4 @@
-﻿using Course.Services.Discount.Services;
+using Course.Services.Discount.Services;
 using Course.Shared.ControllerBases;
 using Course.Shared.Services;
 using Microsoft.AspNetCore.Http;
@@ -40,7 +40,7 @@ namespace Course.Services.Discount.Controllers
         public async Task<IActionResult> GetByCode(string code)
         {
             var userId = _sharedIdentityService.GetUserId;
-            var discount = await _discountService.GetByCodeAndUserId(code,userId);
+            var discount = await _discountService.GetByCodeAndUserId(code.Trim().ToUpperInvariant(), userId);
             return CreateActionResultInstance(discount);
         }
 
